@@ -85,17 +85,3 @@ Codex 也可以根据任务描述自动选择 Skill。详见 [OpenAI：Build ski
 | `scripts/` | 创建新项目和验证模板的辅助脚本。 |
 | `agents/openai.yaml` | Skill 在 Codex 界面中的名称、简介和默认提示词。 |
 
-## 隐私与发布注意事项
-
-- 只提交脱敏材料；不要提交真实业务表格、未脱敏数据或结果文件。
-- 不要提交密码、Cookie、Token、浏览器配置或登录状态。
-- 不要提交运行日志、错误截图、检查点、输出文件或 `node_modules`。
-- 分享生成的项目之前，再次检查配置文件、绝对路径、样例数据和 Git 历史。
-
-## 依赖与许可证
-
-- [Microsoft Playwright](https://github.com/microsoft/playwright) 1.58.2，Apache-2.0
-- [ExcelJS](https://github.com/exceljs/exceljs) 4.4.0，MIT
-- 本项目使用 MIT License 发布
-
-依赖不会打包进 Skill 压缩包。生成项目后通过 `npm ci` 安装，并应在升级版本前重新运行测试和依赖审计。
