@@ -1,0 +1,9 @@
+*.zip
+.DS_Store
+Thumbs.db
+assets/automation-template/node_modules/
+assets/automation-template/config.json
+assets/automation-template/workflow-spec.json
+assets/automation-template/.automation-state/
+assets/automation-template/logs/
+assets/automation-template/output/

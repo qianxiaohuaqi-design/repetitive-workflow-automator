@@ -1,0 +1,14 @@
+node_modules/
+config.json
+workflow-spec.json
+.automation-state/
+logs/
+output/
+browser-profile/
+*.tmp.xlsx
+*.xlsx
+*.xls
+*.csv
+*.zip
+*.docx
+*.pptx

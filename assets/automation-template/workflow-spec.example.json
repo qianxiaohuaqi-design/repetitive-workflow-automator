@@ -1,0 +1,37 @@
+{
+  "purpose": "Describe the business outcome.",
+  "sources": [
+    {
+      "type": "video|document|written-instructions|screenshot|sample-file",
+      "pathOrDescription": ""
+    }
+  ],
+  "authorization": {
+    "owner": "",
+    "allowedSystem": "",
+    "allowedActions": []
+  },
+  "inputs": [],
+  "outputs": [],
+  "recordIdentity": "",
+  "repeatedUnit": "",
+  "steps": [
+    {
+      "name": "",
+      "action": "",
+      "readyCondition": "",
+      "successCondition": "",
+      "retryPolicy": "",
+      "sideEffect": false
+    }
+  ],
+  "validationRules": [],
+  "fatalConditions": [
+    "authentication failure",
+    "access denied",
+    "rate limit",
+    "ambiguous submission"
+  ],
+  "assumptions": [],
+  "openQuestions": []
+}

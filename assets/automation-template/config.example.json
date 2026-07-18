@@ -1,0 +1,38 @@
+{
+  "projectName": "example-automation",
+  "site": {
+    "url": "https://example.com/",
+    "initialReadyDelaySeconds": 2
+  },
+  "browser": {
+    "channel": "chrome",
+    "headless": false
+  },
+  "excel": {
+    "inputWorkbook": "",
+    "sheetName": "Sheet1",
+    "firstDataRow": 2,
+    "lastDataRow": null,
+    "columns": {
+      "key": "A",
+      "start": "B",
+      "end": "C",
+      "result": "D"
+    },
+    "requireStartAndEnd": false,
+    "skipFilledRows": true
+  },
+  "output": {
+    "directory": "./output",
+    "suffix": "_automated"
+  },
+  "runtime": {
+    "dryRun": false,
+    "requireConfirmation": true,
+    "continueOnItemError": false,
+    "minimumActionDelaySeconds": 0.5,
+    "maximumActionDelaySeconds": 1.5,
+    "minimumItemDelaySeconds": 2,
+    "maximumItemDelaySeconds": 5
+  }
+}
