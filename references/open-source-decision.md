@@ -17,7 +17,8 @@
 - License: MIT
 - Strategy: use as a pinned npm dependency behind the workbook adapter.
 - Fit: read and write existing XLSX files without requiring Microsoft Excel.
-- Known constraint: dependency audit results must be reviewed for each release; use trusted local workbooks and avoid forcing incompatible transitive upgrades.
+- Known constraint: dependency audit results must be reviewed for each release; use trusted local workbooks and test any transitive override against ExcelJS's CommonJS UUID call before publishing.
+- Security control: override the transitive `uuid` package to 11.1.1 until ExcelJS adopts a non-vulnerable supported range; remove the override only after `npm audit` and workbook tests pass without it.
 
 ## Absorb into the architecture
 

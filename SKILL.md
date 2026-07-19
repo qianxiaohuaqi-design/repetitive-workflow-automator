@@ -26,7 +26,7 @@ Turn a demonstrated repetitive workflow into a deterministic, reviewable automat
 10. Preserve checkpoints, per-item logs, error screenshots, pause/safe-stop controls, and a failed-item report.
 11. Run `npm ci`, then `npm test`, then a dry run. Test one representative record before a larger batch.
 12. Compare actual output with the expected result. Verify row alignment, workbook formatting needed by the task, resumability, and behavior when files are locked or page elements load slowly.
-13. Produce a concise handoff: prerequisites, configuration fields, start/stop controls, output location, known limitations, and third-party notices.
+13. Produce a concise handoff: prerequisites, configuration fields, start/stop controls, output location, runtime-data retention and cleanup, known limitations, and third-party notices.
 
 ## Troubleshooting knowledge
 

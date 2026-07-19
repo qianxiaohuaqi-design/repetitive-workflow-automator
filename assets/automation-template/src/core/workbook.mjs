@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import ExcelJS from 'exceljs';
 import { columnToNumber, normalizeKey } from './utils.mjs';
 
@@ -15,6 +16,12 @@ function outputPathFor(config) {
 export async function openWorkbook(config, checkpointState) {
   const outputPath = outputPathFor(config);
   await fs.mkdir(config.output.directory, { recursive: true });
+  const inputStat = await fs.stat(config.excel.inputWorkbook);
+  const sourceIdentity = [
+    path.resolve(config.excel.inputWorkbook),
+    inputStat.size,
+    inputStat.mtimeMs,
+  ].join('|');
   const workbookPath = await fs.access(outputPath).then(() => outputPath).catch(() => config.excel.inputWorkbook);
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(workbookPath);
@@ -33,7 +40,8 @@ export async function openWorkbook(config, checkpointState) {
     const end = columns.end ? cellText(sheet.getCell(rowNumber, columns.end)) : '';
     if (config.excel.requireStartAndEnd && (!start || !end)) continue;
     const resultCell = sheet.getCell(rowNumber, columns.result);
-    const key = [config.excel.sheetName, rowNumber, normalizeKey(keyText), start, end].join('|');
+    const keyMaterial = [sourceIdentity, config.excel.sheetName, rowNumber, normalizeKey(keyText), start, end].join('|');
+    const key = createHash('sha256').update(keyMaterial).digest('hex');
 
     const completed = checkpointState.completed[key];
     if (completed) {

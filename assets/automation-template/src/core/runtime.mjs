@@ -68,7 +68,7 @@ export async function runAutomation({ adapter, argv = [] }) {
         await checkpoint.complete(item.key, result);
         workbook.setResult(item, result.value);
         await workbook.save();
-        await log('item-complete', { key: item.key, value: result.value });
+        await log('item-complete', { key: item.key, row: item.rowNumber });
         await adapter.reset?.({ page, item, config, paced, retry, log, screenshot });
       } catch (error) {
         const screenshotPath = await screenshot(`row-${item.rowNumber}-failed`);

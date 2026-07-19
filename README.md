@@ -12,7 +12,7 @@
 - 识别网页步骤、输入字段、成功条件、异常状态和数据对应关系。
 - 生成基于 Playwright 和 ExcelJS 的本地自动化项目。
 - 将网站专用操作与通用运行框架分离，方便适配其他平台。
-- 安全写出新的 Excel，不覆盖原始文件。
+- 安全写出新的 Excel，不覆盖输入原文件；断点续跑时会更新已生成的同名输出文件。
 - 支持日志、错误截图、失败记录、暂停、安全停止和断点续跑。
 - 先进行配置检查、dry run 和单条验证，再运行完整批次。
 
@@ -65,6 +65,12 @@ Codex 也可以根据任务描述自动选择 Skill。详见 [OpenAI：Build ski
 
 4. 如果 Codex 没有自动发现，重启 Codex。
 
+### Release 中的三个下载项
+
+- `repetitive-workflow-automator-vX.Y.Z.zip` 是维护者手动上传的安装包，文件名稳定，适合手动安装和校验下载。
+- `Source code (zip)` 和 `Source code (tar.gz)` 由 GitHub 根据同一版本标签自动生成，主要区别是压缩格式。
+- 这些压缩包是发布时的文件快照，不包含 Git 提交历史，也不会随 `main` 分支后续改动自动更新。
+
 ## 使用流程
 
 1. 将视频、文档、截图和样例文件交给 AI。
@@ -85,3 +91,18 @@ Codex 也可以根据任务描述自动选择 Skill。详见 [OpenAI：Build ski
 | `scripts/` | 创建新项目和验证模板的辅助脚本。 |
 | `agents/openai.yaml` | Skill 在 Codex 界面中的名称、简介和默认提示词。 |
 
+## 隐私与发布注意事项
+
+- 只提交脱敏材料；不要提交真实业务表格、未脱敏数据或结果文件。
+- 不要提交密码、Cookie、Token、浏览器配置或登录状态。
+- 运行日志、检查点和错误截图可能包含业务数据或页面内容；不要发布它们，不再需要时应安全删除。
+- 不要提交运行日志、错误截图、检查点、输出文件或 `node_modules`。
+- 分享生成的项目之前，再次检查配置文件、绝对路径、样例数据和 Git 历史。
+
+## 依赖与许可证
+
+- [Microsoft Playwright](https://github.com/microsoft/playwright) 1.58.2，Apache-2.0
+- [ExcelJS](https://github.com/exceljs/exceljs) 4.4.0，MIT
+- 本项目使用 MIT License 发布。
+
+依赖不会打包进 Skill 压缩包。生成项目后通过 `npm ci` 按锁文件安装，并应在升级版本前重新运行测试和依赖审计。

@@ -16,6 +16,7 @@ export async function loadConfig(configPath = path.join(projectDir, 'config.json
   config.runtime ??= {};
   config.browser ??= {};
   assert(typeof config.projectName === 'string' && config.projectName.trim(), 'projectName is required');
+  assert(/^[a-z0-9][a-z0-9_-]*$/i.test(config.projectName), 'projectName may contain only letters, numbers, hyphens, and underscores');
   assert(typeof config.site?.url === 'string' && /^https?:\/\//i.test(config.site.url), 'site.url must be an HTTP(S) URL');
   assert(typeof config.excel?.inputWorkbook === 'string' && config.excel.inputWorkbook.trim(), 'excel.inputWorkbook is required');
   assert(typeof config.excel?.sheetName === 'string' && config.excel.sheetName.trim(), 'excel.sheetName is required');

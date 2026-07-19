@@ -45,8 +45,15 @@ Use this guide after collecting the current URL, step name, item key, elapsed ti
 ## Restart repeats work or skips the wrong rows
 
 - **Likely cause:** completion was inferred from an unrelated nonblank cell, input identity changed, or checkpoint and workbook diverged.
-- **Check:** compare stable item keys and configured result cells against the checkpoint.
-- **Remedy:** reconcile saved results into the output workbook, skip only verified completed items, and resume from the first incomplete item.
+- **Check:** compare the hashed item keys, input file identity, and configured result cells against the checkpoint.
+- **Remedy:** include input file identity in hashed checkpoint keys, reconcile saved results into the output workbook, skip only verified completed items, and resume from the first incomplete item. If the input workbook changed, start a new state file instead of reusing uncertain results.
+
+## Logs, checkpoints, or screenshots expose business data
+
+- **Likely cause:** raw record values were used as identifiers, result values were logged, or a failure screenshot captured a private page.
+- **Check:** inspect `logs/`, `.automation-state/`, screenshots, configuration paths, and output files before sharing or publishing a generated project.
+- **Remedy:** use hashed record identifiers in logs and checkpoint keys, omit result values from routine events, keep runtime artifacts ignored by Git, and delete them when their retention is no longer required.
+- **Stop:** do not publish an artifact until credentials, personal data, private paths, and production records have been removed.
 
 ## Website cannot be reached
 

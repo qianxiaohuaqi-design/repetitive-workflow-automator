@@ -3,9 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import ExcelJS from 'exceljs';
+import { loadConfig } from '../src/core/config.mjs';
 import { openWorkbook } from '../src/core/workbook.mjs';
 import { columnToNumber, normalizeKey, randomDelayMs, retry } from '../src/core/utils.mjs';
+
+const require = createRequire(import.meta.url);
 
 test('converts Excel column letters', () => {
   assert.equal(columnToNumber('A'), 1);
@@ -34,6 +38,30 @@ test('bounded retry succeeds and stops retrying', async () => {
   assert.equal(calls, 2);
 });
 
+test('rejects project names that could escape the state directory', async () => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'automation-config-'));
+  try {
+    const configPath = path.join(directory, 'config.json');
+    await fs.writeFile(configPath, JSON.stringify({
+      projectName: '../outside',
+      site: { url: 'https://example.com/' },
+      excel: {
+        inputWorkbook: 'input.xlsx',
+        sheetName: 'Data',
+        columns: { key: 'A', result: 'D' },
+      },
+    }));
+    await assert.rejects(loadConfig(configPath), /projectName may contain only/);
+  } finally {
+    await fs.rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('keeps ExcelJS transitive UUID calls compatible with the security override', () => {
+  const { v4: uuidv4 } = require('uuid');
+  assert.match(uuidv4(), /^[a-f0-9-]{36}$/);
+});
+
 test('writes results to a new workbook without changing the source', async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'automation-workbook-'));
   try {
@@ -60,6 +88,8 @@ test('writes results to a new workbook without changing the source', async () =>
     };
     const opened = await openWorkbook(config, { completed: {} });
     assert.equal(opened.items.length, 1);
+    assert.match(opened.items[0].key, /^[a-f0-9]{64}$/);
+    assert.equal(opened.items[0].key.includes('Company A'), false);
     opened.setResult(opened.items[0], 7);
     await opened.save();
 
